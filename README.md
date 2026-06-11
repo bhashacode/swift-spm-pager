@@ -1,51 +1,87 @@
+# Pager
 
-[![Language](https://img.shields.io/badge/swift-4.0-green.svg)](http://swift.org)
+[![Language](https://img.shields.io/badge/swift-5.9%2B-green.svg)](https://swift.org)
 
-Pager is the simplest and best way to implement sliding view controllers.
+Pager is a lightweight UIKit library for implementing sliding tab view controllers.
+
+This fork is maintained as a Swift Package Manager package only. CocoaPods support and the legacy sample Xcode project have been removed.
+
+## Requirements
+
+- iOS 15.6 or later at runtime
+- Xcode 15 or later recommended
+- Swift Package Manager
+
+> Swift Package Manager cannot express iOS 15.6 exactly in `Package.swift`, so the package manifest declares `.iOS(.v15)`. Consumers should still treat iOS 15.6 as the supported minimum runtime for this fork.
 
 ## Installation
-Drop in the Spring folder to your Xcode project.
 
-Or via CocoaPods pre-release:
-```CocoaPods
-platform :ios, '8.0'
-pod 'Pager'
-use_frameworks!
-```
+### Swift Package Manager
+
+In Xcode:
+
+1. Open your project.
+2. Go to File > Add Package Dependencies.
+3. Enter this repository URL.
+4. Select the required version, branch, or commit.
+5. Add the `Pager` package product to your app target.
+
+Minimum supported iOS version: 15.6.
+
+If this fork does not yet have a release tag, add it by branch or commit until you create your first SwiftPM release tag.
 
 ## Usage
 
-Subclass PagerController (as it's a `UIViewController` subclass) and implement data source methods in the subclass.
+Import the package module and subclass `PagerController` (a `UIViewController` subclass), then provide pager data either by calling a setup helper or by implementing the data source methods.
 
-#### Usage with Code
+```swift
+import Pager
 
-```Swift
-override func viewDidLoad() {
-	super.viewDidLoad()
-	self.dataSource = self
+final class TabsViewController: PagerController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        dataSource = self
+    }
 }
 ```
+
 ## Data Source
 
-```Swift
-func numberOfTabs(pager: PagerController) -> Int
-func tabViewForIndex(index: Int, pager: PagerController) -> UIView
-optional func viewForTabAtIndex(index: Int, pager: PagerController) -> UIView
-optional func controllerForTabAtIndex(index: Int, pager: PagerController) -> UIViewController
+```swift
+func numberOfTabs(_ pager: PagerController) -> Int
+func tabViewForIndex(_ index: Int, pager: PagerController) -> UIView
+optional func viewForTabAtIndex(_ index: Int, pager: PagerController) -> UIView
+optional func controllerForTabAtIndex(_ index: Int, pager: PagerController) -> UIViewController
 ```
 
 ## Delegate
-```Swift
-optional func didChangeTabToIndex(pager: PagerController, index: Int)
-optional func didChangeTabToIndex(pager: PagerController, index: Int, previousIndex: Int)
-optional func didChangeTabToIndex(pager: PagerController, index: Int, previousIndex: Int, swipe: Bool)
+
+```swift
+optional func didChangeTabToIndex(_ pager: PagerController, index: Int)
+optional func didChangeTabToIndex(_ pager: PagerController, index: Int, previousIndex: Int)
+optional func didChangeTabToIndex(_ pager: PagerController, index: Int, previousIndex: Int, swipe: Bool)
 ```
 
+## Resources
+
+The package currently contains Swift source only. There are no package resources to process and no resource bundle lookup is required.
+
+## Release Notes
+
+### SwiftPM-only migration
+
+- Removed CocoaPods support and the legacy Xcode sample project.
+- Added root `Package.swift` with a `Pager` library product.
+- Moved library sources into `Sources/Pager/` for native SwiftPM layout.
+- Declared SwiftPM platform support as `.iOS(.v15)` while documenting iOS 15.6 as the intended minimum supported runtime.
+
 ## Contact
+
 - [Lucas Farah](mailto:lucas.farah@me.com) - [@7farah7](http://twitter.com/7farah7)
 - [Lucas Martins](mailto:lucoceano@gmail.com) - [lucoceano.com](http://www.lucoceano.com)
 
-Pager is a port from [CKViewPager](https://github.com/lucoceano/CKViewPager) to swift.
+Pager is a port from [CKViewPager](https://github.com/lucoceano/CKViewPager) to Swift.
 
-## Licence
-Pager is MIT licensed. See the LICENCE file for more info.
+## License
+
+Pager is MIT licensed. See the LICENSE file for more info.
